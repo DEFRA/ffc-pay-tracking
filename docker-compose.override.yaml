@@ -8,17 +8,16 @@ services:
     image: ffc-pay-tracking-development
     container_name: ffc-pay-tracking-development
     ports:
-      - "3002:3002"
-      - "9299:9229"
+      - "127.0.0.1:3002:3002"
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
     environment:
       AZURE_STORAGE_CONNECTION_STRING: DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://ffc-pay-event-store-azurite:10000/devstoreaccount1;TableEndpoint=http://ffc-pay-event-store-azurite:10002/devstoreaccount1;
 
   ffc-pay-tracking-postgres:
     ports:
-      - "5440:5432"
+      - "127.0.0.1:5440:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 

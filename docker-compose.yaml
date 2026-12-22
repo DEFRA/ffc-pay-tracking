@@ -7,6 +7,10 @@ services:
     container_name: ffc-pay-tracking
     depends_on:
       - ffc-pay-tracking-postgres
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: ffc-pay-tracking-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -32,6 +36,8 @@ services:
 
   ffc-pay-tracking-postgres:
     image: postgres:16.5-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: ffc_pay_tracking
       POSTGRES_PASSWORD: ppp
