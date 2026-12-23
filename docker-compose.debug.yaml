@@ -1,3 +1,0 @@
-services:
-  ffc-pay-tracking:
-    command: npm run start:debug
